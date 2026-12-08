@@ -5,8 +5,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ca440137-2a77-4514-8946-d50939e4982f" name="Changes" comment="Update">
+      <change afterPath="$PROJECT_DIR$/db.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/careersystem/API/UserAPI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/API/UserAPI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/API/CareerAPI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/API/CareerAPI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/API/ResourceAPI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/API/ResourceAPI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/API/SkillAPI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/API/SkillAPI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/API/UserAPI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/API/UserAPI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/DataObjects/Career.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/Career.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/DataObjects/Requirement.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/Requirement.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/DataObjects/Resource.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/Resource.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/DataObjects/Skill.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/Skill.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/Database/Database.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/Database/Database.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/Database/SchemaManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/Database/SchemaManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/Main.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -105,23 +116,7 @@
       <option name="project" value="LOCAL" />
       <updated>1796763114859</updated>
     </task>
-    <task id="LOCAL-00004" summary="Update">
-      <option name="closed" value="true" />
-      <created>1796764017705</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
-      <option name="project" value="LOCAL" />
-      <updated>1796764017705</updated>
-    </task>
-    <task id="LOCAL-00005" summary="Update">
-      <option name="closed" value="true" />
-      <created>1796764057458</created>
-      <option name="number" value="00005" />
-      <option name="presentableId" value="LOCAL-00005" />
-      <option name="project" value="LOCAL" />
-      <updated>1796764057458</updated>
-    </task>
-    <option name="localTasksCounter" value="6" />
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
