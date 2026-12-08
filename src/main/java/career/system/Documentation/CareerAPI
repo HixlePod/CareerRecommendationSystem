@@ -1,0 +1,20 @@
+Written by 2408313
+
+---
+To access the CareerAPI, simply use the CareerAPI class to access the methods.
+
+CREATE Methods
+CareerAPI.addCareer(String name, String description) - Adds a career to the database with a name and description.
+
+READ Methods
+CareerAPI.getCareers() - Gets all the careers from the database.
+
+CareerAPI.getCareer(int id) - Get a career from the database via a Int ID. This data is returned as a Career object.
+
+CareerAPI.getCareer(String name) - Get a career from the database via a String name. This data is returned as a Career object.
+
+UPDATE Methods
+CareerAPI.updateCareer(int id, String name, String description) - Update a career name or description by Its int id.
+
+DELETE Methods
+CareerAPI.deleteCareer(int id) - Delete a career from the database by Its int ID.
