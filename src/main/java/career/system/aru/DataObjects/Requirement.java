@@ -14,6 +14,7 @@ public class Requirement {
         this.skillId = skillId;
         this.skillName = skillName;
         this.requiredLevel = requiredLevel;
+
     }
 
     public int getCareerId() {
