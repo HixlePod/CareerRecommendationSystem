@@ -1,10 +1,15 @@
 package careersystem.API;
 
+import careersystem.Database.Database;
+
+import java.sql.*;
+import java.util.ArrayList;
+
 /**
  * @author Jimmy Gall. Student ID: 2408313
  * @version 1.0
  */
-/*
+
 public class UserAPI {
 
     private static final String USER_SELECT =
@@ -225,5 +230,3 @@ public class UserAPI {
         }
     }
 }
-
- */
