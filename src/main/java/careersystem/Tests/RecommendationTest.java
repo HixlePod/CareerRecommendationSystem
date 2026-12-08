@@ -2,7 +2,13 @@
 name: Ashley Hare
 student id: 2507030
 */
-package careerapp;
+package careersystem.Tests;
+
+import careersystem.DataObjects.*;
+import careersystem.Exceptions.AuthenticationException;
+import careersystem.Exceptions.ValidationException;
+import careersystem.Managers.RecommendationManager;
+import careersystem.Managers.ShortlistManager;
 
 import java.util.ArrayList;
 import java.util.List;

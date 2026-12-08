@@ -1,4 +1,4 @@
-package careerapp;
+package careersystem.DataObjects;
 /*
  * name yunus
  * student id 2509986

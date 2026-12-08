@@ -2,11 +2,10 @@ package careersystem.API;
 
 import careersystem.DataObjects.Skill;
 import careersystem.Database.Database;
+import careersystem.Exceptions.ValidationException;
+import careersystem.Validator;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -19,14 +18,17 @@ import java.util.Map;
 public class SkillAPI {
 
     // Create: add a new skill
-    public static void addSkill(String name, String category) throws SQLException {
+    public static void addSkill(String name) throws SQLException, ValidationException {
 
-        String SQL = "INSERT INTO Skills (skill_name, category) VALUES (?, ?)";
+        Validator.checkNotBlank(name, "Skill name");
+
+        String SQL = "INSERT INTO Skills (skill_name) VALUES (?)";
 
         try (Connection con = Database.getConnection(); PreparedStatement ps = con.prepareStatement(SQL)) {
             ps.setString(1, name);
-            ps.setString(2, category);
             ps.executeUpdate();
+        } catch (SQLIntegrityConstraintViolationException e) {
+            throw new ValidationException("A skill called '" + name + "' already exists.");
         }
     }
 
@@ -35,14 +37,14 @@ public class SkillAPI {
 
         List<Skill> skills = new ArrayList<>();
 
-        String SQL = "SELECT * FROM Skills ORDER BY skill_name";
+        String SQL = "SELECT skill_id, skill_name FROM Skills ORDER BY skill_name";
 
         try (Connection con = Database.getConnection();
              PreparedStatement ps = con.prepareStatement(SQL);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                skills.add(new Skill(rs.getInt("skill_id"), rs.getString("skill_name"), rs.getString("category")));
+                skills.add(new Skill(rs.getInt("skill_id"), rs.getString("skill_name")));
             }
         }
 
@@ -50,15 +52,18 @@ public class SkillAPI {
     }
 
     // Update: change a skill's name and category.
-    public static void updateSkill(int id, String name, String category) throws SQLException {
+    public static void updateSkill(int id, String name) throws SQLException, ValidationException {
 
-        String SQL = "UPDATE Skills SET skill_name = ?, category = ? WHERE skill_id = ?";
+        Validator.checkNotBlank(name, "Skill name");
+
+        String SQL = "UPDATE Skills SET skill_name = ? WHERE skill_id = ?";
 
         try (Connection con = Database.getConnection(); PreparedStatement ps = con.prepareStatement(SQL)) {
             ps.setString(1, name);
-            ps.setString(2, category);
-            ps.setInt(3, id);
+            ps.setInt(2, id);
             ps.executeUpdate();
+        } catch (SQLIntegrityConstraintViolationException e) {
+            throw new ValidationException("Another skill is already called '" + name + "'.");
         }
     }
 
@@ -97,7 +102,8 @@ public class SkillAPI {
 
         Map<String, Integer> ratings = new HashMap<>();
 
-        String SQL = "SELECT s.skill_name, ss.proficiency FROM Student_Skills ss " + "JOIN Skills s ON ss.skill_id = s.skill_id WHERE ss.user_id = ?";
+        String SQL = "SELECT s.skill_name, ss.proficiency FROM Student_Skills ss "
+                + "JOIN Skills s ON ss.skill_id = s.skill_id WHERE ss.user_id = ?";
 
         try (Connection con = Database.getConnection(); PreparedStatement ps = con.prepareStatement(SQL)) {
             ps.setInt(1, userId);

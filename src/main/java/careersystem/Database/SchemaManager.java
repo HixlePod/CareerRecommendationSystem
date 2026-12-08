@@ -13,13 +13,11 @@ public class SchemaManager {
 
             """
             CREATE TABLE IF NOT EXISTS Users (
-                user_id       INT AUTO_INCREMENT PRIMARY KEY,
-                username      VARCHAR(50)  NOT NULL UNIQUE,
-                email         VARCHAR(255) NOT NULL UNIQUE,
-                full_name     VARCHAR(100) NOT NULL,
-                password_hash VARCHAR(255) NOT NULL,
-                salt          VARCHAR(255) NOT NULL,
-                role          ENUM('STUDENT', 'CAREER_ADVISER') NOT NULL
+                user_id   INT AUTO_INCREMENT PRIMARY KEY,
+                name      VARCHAR(100) NOT NULL,
+                email     VARCHAR(255) NOT NULL UNIQUE,
+                password  VARCHAR(255) NOT NULL,
+                role      ENUM('STUDENT', 'CAREER_ADVISER') NOT NULL
             )
             """,
 
@@ -42,10 +40,20 @@ public class SchemaManager {
             """,
 
             """
+            CREATE TABLE IF NOT EXISTS Qualifications (
+                qualification_id INT AUTO_INCREMENT PRIMARY KEY,
+                user_id          INT NOT NULL,
+                title            VARCHAR(150) NOT NULL,
+                institution      VARCHAR(150) NOT NULL,
+                level            VARCHAR(50)  NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES Users(user_id) ON DELETE CASCADE
+            )
+            """,
+
+            """
             CREATE TABLE IF NOT EXISTS Skills (
                 skill_id   INT AUTO_INCREMENT PRIMARY KEY,
-                skill_name VARCHAR(100) NOT NULL UNIQUE,
-                category   VARCHAR(100)
+                skill_name VARCHAR(100) NOT NULL UNIQUE
             )
             """,
 
@@ -63,8 +71,9 @@ public class SchemaManager {
             """
             CREATE TABLE IF NOT EXISTS Careers (
                 career_id   INT AUTO_INCREMENT PRIMARY KEY,
-                career_name VARCHAR(150) NOT NULL UNIQUE,
-                description TEXT
+                title       VARCHAR(150) NOT NULL UNIQUE,
+                description TEXT,
+                category    VARCHAR(100) NOT NULL
             )
             """,
 
@@ -81,21 +90,11 @@ public class SchemaManager {
 
             """
             CREATE TABLE IF NOT EXISTS Resources (
-                resource_id   INT AUTO_INCREMENT PRIMARY KEY,
-                title         VARCHAR(150) NOT NULL,
-                resource_type VARCHAR(50),
-                url           VARCHAR(500),
-                description   TEXT
-            )
-            """,
-
-            """
-            CREATE TABLE IF NOT EXISTS Skill_Resources (
+                resource_id INT AUTO_INCREMENT PRIMARY KEY,
+                title       VARCHAR(150) NOT NULL,
+                link        VARCHAR(500),
                 skill_id    INT NOT NULL,
-                resource_id INT NOT NULL,
-                PRIMARY KEY (skill_id, resource_id),
-                FOREIGN KEY (skill_id) REFERENCES Skills(skill_id) ON DELETE CASCADE,
-                FOREIGN KEY (resource_id) REFERENCES Resources(resource_id) ON DELETE CASCADE
+                FOREIGN KEY (skill_id) REFERENCES Skills(skill_id) ON DELETE CASCADE
             )
             """,
 
@@ -107,17 +106,6 @@ public class SchemaManager {
                 PRIMARY KEY (user_id, career_id),
                 FOREIGN KEY (user_id) REFERENCES Users(user_id) ON DELETE CASCADE,
                 FOREIGN KEY (career_id) REFERENCES Careers(career_id) ON DELETE CASCADE
-            )
-            """,
-
-            """
-            CREATE TABLE IF NOT EXISTS Qualifications (
-                qualification_id INT AUTO_INCREMENT PRIMARY KEY,
-                user_id          INT NOT NULL,
-                title            VARCHAR(150) NOT NULL,
-                institution      VARCHAR(150) NOT NULL,
-                level            VARCHAR(50)  NOT NULL,
-                FOREIGN KEY (user_id) REFERENCES Users(user_id) ON DELETE CASCADE
             )
             """
     );

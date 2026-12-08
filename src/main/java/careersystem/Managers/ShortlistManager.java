@@ -2,8 +2,14 @@
 name: Ashley Hare
 student id: 2507030
 */
-package careerapp;
+package careersystem.Managers;
 
+import careersystem.API.ShortlistAPI;
+import careersystem.DataObjects.Career;
+import careersystem.DataObjects.Student;
+import careersystem.Exceptions.ValidationException;
+
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -14,6 +20,7 @@ public class ShortlistManager {
     // Stores each shortlist based on the users ID
     private final Map<Integer, List<Career>> shortlists = new HashMap<>();
     // Adds a career to the shortlist
+
     public void addCareer(Student student, Career career) throws ValidationException {
         List<Career> shortlist = getShortlist(student);
         // Checks if career is already in the shortlist
@@ -26,6 +33,8 @@ public class ShortlistManager {
         shortlist.add(career);
         shortlists.put(student.getUserId(), shortlist);
     }
+
+
     // Removes a career from the student's shortlist
     public void removeCareer(Student student, Career career) {
         List<Career> remaining = new ArrayList<>();

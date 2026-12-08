@@ -1,12 +1,13 @@
 package careersystem.API;
 
+import careersystem.DataObjects.LearningResource;
 import careersystem.DataObjects.Resource;
+import careersystem.DataObjects.Skill;
 import careersystem.Database.Database;
+import careersystem.Exceptions.ValidationException;
+import careersystem.Validator;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,29 +17,33 @@ import java.util.List;
  */
 public class ResourceAPI {
 
-    // Create: add a new learning resource.
-    public static void addResource(String title, String type, String url, String description) throws SQLException {
+    private static final String RESOURCE_SELECT = "SELECT r.resource_id, r.title, r.link, s.skill_id, s.skill_name FROM Resources r JOIN Skills s ON r.skill_id = s.skill_id ";
 
-        String SQL = "INSERT INTO Resources (title, resource_type, url, description) VALUES (?, ?, ?, ?)";
+    // Create: add a new learning resource.
+    public static void addResource(String title, String link, int skillId)
+            throws SQLException, ValidationException {
+
+        Validator.checkNotBlank(title, "Title");
+
+        String SQL = "INSERT INTO Resources (title, link, skill_id) VALUES (?, ?, ?)";
 
         try (Connection con = Database.getConnection(); PreparedStatement ps = con.prepareStatement(SQL)) {
             ps.setString(1, title);
-            ps.setString(2, type);
-            ps.setString(3, url);
-            ps.setString(4, description);
+            ps.setString(2, link);
+            ps.setInt(3, skillId);
             ps.executeUpdate();
+        } catch (SQLIntegrityConstraintViolationException e) {
+            throw new ValidationException("Choose a skill that exists in the catalogue.");
         }
     }
 
     // Read: get every resource.
-    public static List<Resource> getResources() throws SQLException {
+    public static List<LearningResource> getResources() throws SQLException {
 
-        List<Resource> resources = new ArrayList<>();
-
-        String SQL = "SELECT * FROM Resources ORDER BY title";
+        List<LearningResource> resources = new ArrayList<>();
 
         try (Connection con = Database.getConnection();
-             PreparedStatement ps = con.prepareStatement(SQL);
+             PreparedStatement ps = con.prepareStatement(RESOURCE_SELECT + "ORDER BY r.title");
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
@@ -50,11 +55,11 @@ public class ResourceAPI {
     }
 
     // Read: get one resource by ID, or null if it does not exist.
-    public static Resource getResource(int id) throws SQLException {
+    public static LearningResource getResource(int id) throws SQLException {
 
-        String SQL = "SELECT * FROM Resources WHERE resource_id = ?";
+        try (Connection con = Database.getConnection();
+             PreparedStatement ps = con.prepareStatement(RESOURCE_SELECT + "WHERE r.resource_id = ?")) {
 
-        try (Connection con = Database.getConnection(); PreparedStatement ps = con.prepareStatement(SQL)) {
             ps.setInt(1, id);
 
             try (ResultSet rs = ps.executeQuery()) {
@@ -68,15 +73,13 @@ public class ResourceAPI {
     }
 
     // Read: the resources that help with a given skill. Used when suggesting learning for skill gaps.
-    public static List<Resource> getResourcesForSkill(int skillId) throws SQLException {
+    public static List<LearningResource> getResourcesForSkill(int skillId) throws SQLException {
 
-        List<Resource> resources = new ArrayList<>();
+        List<LearningResource> resources = new ArrayList<>();
 
-        String SQL = "SELECT r.* FROM Resources r "
-                + "JOIN Skill_Resources sr ON r.resource_id = sr.resource_id "
-                + "WHERE sr.skill_id = ?";
+        try (Connection con = Database.getConnection();
+             PreparedStatement ps = con.prepareStatement(RESOURCE_SELECT + "WHERE r.skill_id = ?")) {
 
-        try (Connection con = Database.getConnection(); PreparedStatement ps = con.prepareStatement(SQL)) {
             ps.setInt(1, skillId);
 
             try (ResultSet rs = ps.executeQuery()) {
@@ -90,17 +93,21 @@ public class ResourceAPI {
     }
 
     // Update: change a resource's details.
-    public static void updateResource(int id, String title, String type, String url, String description) throws SQLException {
+    public static void updateResource(int id, String title, String link, int skillId)
+            throws SQLException, ValidationException {
 
-        String SQL = "UPDATE Resources SET title = ?, resource_type = ?, url = ?, description = ? WHERE resource_id = ?";
+        Validator.checkNotBlank(title, "Title");
+
+        String SQL = "UPDATE Resources SET title = ?, link = ?, skill_id = ? WHERE resource_id = ?";
 
         try (Connection con = Database.getConnection(); PreparedStatement ps = con.prepareStatement(SQL)) {
             ps.setString(1, title);
-            ps.setString(2, type);
-            ps.setString(3, url);
-            ps.setString(4, description);
-            ps.setInt(5, id);
+            ps.setString(2, link);
+            ps.setInt(3, skillId);
+            ps.setInt(4, id);
             ps.executeUpdate();
+        } catch (SQLIntegrityConstraintViolationException e) {
+            throw new ValidationException("Choose a skill that exists in the catalogue.");
         }
     }
 
@@ -128,12 +135,12 @@ public class ResourceAPI {
     }
 
     // Helper: turns one database row into a Resource object. Avoids repeating this code.
-    private static Resource mapResource(ResultSet rs) throws SQLException {
-        return new Resource(
+    private static LearningResource mapResource(ResultSet rs) throws SQLException {
+        Skill skill = new Skill(rs.getInt("skill_id"), rs.getString("skill_name"));
+        return new LearningResource(
                 rs.getInt("resource_id"),
                 rs.getString("title"),
-                rs.getString("resource_type"),
-                rs.getString("url"),
-                rs.getString("description"));
+                rs.getString("link"),
+                skill);
     }
 }
