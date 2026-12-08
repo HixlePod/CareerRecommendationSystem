@@ -1,7 +1,9 @@
 package career.system.aru.DataObjects;
 
-// SID: 2408313
-// A skill from the Skills table.
+/**
+ * @author Jimmy Gall. Student ID: 2408313
+ * @version 1.0
+ */
 public class Skill {
 
     private final int skillId;

@@ -1,7 +1,9 @@
 package career.system.aru.DataObjects;
 
-// SID: 2408313
-// Career object to easily access data received from the database.
+/**
+ * @author Jimmy Gall. Student ID: 2408313
+ * @version 1.0
+ */
 public class Career {
 
     private int careerId;

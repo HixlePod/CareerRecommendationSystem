@@ -1,7 +1,9 @@
 package career.system.aru.DataObjects;
 
-// SID: 2408313
-// One skill requirement for a career.
+/**
+ * @author Jimmy Gall. Student ID: 2408313
+ * @version 1.0
+ */
 public class Requirement {
 
     private final int careerId;
