@@ -1,4 +1,4 @@
-package career.system.aru.Database;
+package careersystem.Database;
 
 import java.sql.*;
 import java.util.List;

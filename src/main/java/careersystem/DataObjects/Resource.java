@@ -1,4 +1,4 @@
-package career.system.aru.DataObjects;
+package careersystem.DataObjects;
 
 /**
  * @author Jimmy Gall. Student ID: 2408313

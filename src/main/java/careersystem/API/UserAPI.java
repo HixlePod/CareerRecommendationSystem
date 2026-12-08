@@ -1,9 +1,4 @@
-package career.system.aru.API;
-
-import career.system.aru.DataObjects.Skill;
-import career.system.aru.Database.Database;
-
-import java.sql.*;
+package careersystem.API;
 
 /**
  * @author Jimmy Gall. Student ID: 2408313

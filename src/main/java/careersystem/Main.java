@@ -1,8 +1,6 @@
-package career.system.aru;
+package careersystem;
 
-import career.system.aru.API.CareerAPI;
-import career.system.aru.API.ResourceAPI;
-import career.system.aru.API.SkillAPI;
+import careersystem.API.CareerAPI;
 
 import java.sql.SQLException;
 

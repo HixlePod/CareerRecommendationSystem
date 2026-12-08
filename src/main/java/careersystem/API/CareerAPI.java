@@ -1,8 +1,8 @@
-package career.system.aru.API;
+package careersystem.API;
 
-import career.system.aru.DataObjects.Career;
-import career.system.aru.DataObjects.Requirement;
-import career.system.aru.Database.Database;
+import careersystem.DataObjects.Career;
+import careersystem.DataObjects.Requirement;
+import careersystem.Database.Database;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
