@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ca440137-2a77-4514-8946-d50939e4982f" name="Changes" comment="Update">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="ca440137-2a77-4514-8946-d50939e4982f" name="Changes" comment="Update needs to be seperrated in folders" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -73,6 +71,7 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "git-widget-placeholder": "master",
     "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/yunus/IdeaProjects/CareerRecommendationSystem/src",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -86,7 +85,11 @@
   }
 }]]></component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\yunus\IdeaProjects\CareerRecommendationSystem\src" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\yunus\IdeaProjects\CareerRecommendationSystem\src\main\java\careersystem" />
       <recent name="C:\Users\Jimmy\IdeaProjects\CareerRecommendationSystem" />
       <recent name="C:\Users\Jimmy\IdeaProjects\CareerRecommendationSystem\src" />
     </key>
@@ -140,6 +143,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Progress so far" />
     <MESSAGE value="Update" />
-    <option name="LAST_COMMIT_MESSAGE" value="Update" />
+    <MESSAGE value="Update needs to be seperrated in folders" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update needs to be seperrated in folders" />
   </component>
 </project>
