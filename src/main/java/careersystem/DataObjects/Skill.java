@@ -1,30 +1,20 @@
 package careersystem.DataObjects;
 
-/**
- * @author Jimmy Gall. Student ID: 2408313
- * @version 1.0
+/*
+ * name yunus
+ * student id 2509986
+ * a single skill like java with an id and a name
  */
+
 public class Skill {
+    private int skillId;
+    private final String name;
 
-    private final int skillId;
-    private final String skillName;
-    private final String category;
-
-    public Skill(int skillId, String skillName, String category) {
+    public Skill(int skillId, String name) {
         this.skillId = skillId;
-        this.skillName = skillName;
-        this.category = category;
+        this.name = name;
     }
-
-    public int getSkillId() {
-        return skillId;
-    }
-
-    public String getSkillName() {
-        return skillName;
-    }
-
-    public String getCategory() {
-        return category;
-    }
+    public int getSkillId() {return skillId;}
+    public void setSkillId(int skillId) {this.skillId = skillId;}
+    public String getName() {return name;}
 }

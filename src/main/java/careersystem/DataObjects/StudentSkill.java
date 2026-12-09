@@ -1,4 +1,4 @@
-package careerapp;
+package careersystem.DataObjects;
 
 /*
  * name yunus
@@ -6,6 +6,8 @@ package careerapp;
  * links a skill to the rating a student gives it
  * makes sure the rating is between 1 and 5
  */
+
+import careersystem.Exceptions.ValidationException;
 
 // 1 is beginner and 5 is expert
 public class StudentSkill {

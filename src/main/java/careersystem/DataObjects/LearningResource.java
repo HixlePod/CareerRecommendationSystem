@@ -2,7 +2,10 @@
 name: Ashley Hare
 student id: 2507030
 */
-package careerapp;
+package careersystem.DataObjects;
+
+import careersystem.Exceptions.ValidationException;
+import careersystem.Validator;
 
 // Create the resource details
 public class LearningResource {

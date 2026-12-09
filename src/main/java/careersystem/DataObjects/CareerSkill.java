@@ -2,7 +2,9 @@
 name: Ashley Hare
 student id: 2507030
 */
-package careerapp;
+package careersystem.DataObjects;
+
+import careersystem.Exceptions.ValidationException;
 
 // Stores skill level to what a certain career needs
 public class CareerSkill {

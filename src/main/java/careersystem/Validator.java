@@ -1,4 +1,4 @@
-package careerapp;
+package careersystem;
 
 
 /*
@@ -7,6 +7,8 @@ package careerapp;
  * checks names emails and passwords before they are used
  * bad input gets rejected with a message
  */
+
+import careersystem.Exceptions.ValidationException;
 
 // checks what the user typed before it is used or saved
 public class Validator {

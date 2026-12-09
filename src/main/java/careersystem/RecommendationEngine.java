@@ -2,7 +2,9 @@
 name: Ashley Hare
 student id: 2507030
 */
-package careerapp;
+package careersystem;
+
+import careersystem.DataObjects.*;
 
 import java.util.ArrayList;
 import java.util.List;

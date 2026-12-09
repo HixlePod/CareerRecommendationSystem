@@ -1,4 +1,6 @@
-package careerapp;
+package careersystem.DataObjects;
+
+import careersystem.Exceptions.ValidationException;
 
 import java.util.ArrayList;
 import java.util.HashMap;

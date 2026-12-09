@@ -4,8 +4,20 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ca440137-2a77-4514-8946-d50939e4982f" name="Changes" comment="Update needs to be seperrated in folders">
+    <list default="true" id="ca440137-2a77-4514-8946-d50939e4982f" name="Changes" comment="Update">
+      <change afterPath="$PROJECT_DIR$/db.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/API/CareerAPI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/API/CareerAPI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/API/ResourceAPI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/API/ResourceAPI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/API/SkillAPI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/API/SkillAPI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/API/UserAPI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/API/UserAPI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/DataObjects/Career.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/Career.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/DataObjects/Requirement.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/Requirement.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/DataObjects/Resource.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/Resource.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/DataObjects/Skill.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/Skill.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/Database/Database.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/Database/Database.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/Database/SchemaManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/Database/SchemaManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/Main.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,123 +56,32 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "4MrZ4"
-  }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/HixlePod/CareerRecommendationSystem.git",
-    "accountId": "33a3a269-9303-4ed1-89a9-2ad9eb7ca2f3"
-  }
-}]]></component>
-  <component name="NextEditCompletionFeaturesState">
-    <decayedCancelled>
-      <entry key="MS100" value="1.050341404909809" />
-      <entry key="MS500" value="2.033824054382881" />
-      <entry key="S2" value="4.681969170594591" />
-      <entry key="S5" value="6.697628484604728" />
-      <entry key="S10" value="7.717932706130862" />
-      <entry key="S30" value="8.539169189573949" />
-      <entry key="S60" value="8.765088998646625" />
-      <entry key="M2" value="8.881395715041997" />
-      <entry key="M5" value="8.952279323984957" />
-      <entry key="M10" value="8.976092894261582" />
-      <entry key="M15" value="8.984051516273261" />
-      <entry key="M30" value="8.992020546407943" />
-      <entry key="H1" value="8.996008969312452" />
-      <entry key="H2" value="8.998004158563344" />
-      <entry key="H4" value="8.999001997743445" />
-      <entry key="D1" value="8.999833654964547" />
-      <entry key="W1" value="8.999976236146122" />
-    </decayedCancelled>
-    <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="0.0" />
-      <entry key="M10" value="0.0" />
-      <entry key="M15" value="0.0" />
-      <entry key="M30" value="0.0" />
-      <entry key="H1" value="0.0" />
-      <entry key="H2" value="0.0" />
-      <entry key="H4" value="0.0" />
-      <entry key="D1" value="0.0" />
-      <entry key="W1" value="0.0" />
-    </decayedSelected>
-    <decayedShown>
-      <entry key="MS100" value="1.000352994622194" />
-      <entry key="MS500" value="2.0126871977811494" />
-      <entry key="S2" value="4.658288627123051" />
-      <entry key="S5" value="6.678993035272792" />
-      <entry key="S10" value="7.705923160378939" />
-      <entry key="S30" value="8.53439605737095" />
-      <entry key="S60" value="8.762593181133532" />
-      <entry key="M2" value="8.880119418463122" />
-      <entry key="M5" value="8.951761850175092" />
-      <entry key="M10" value="8.975832986125845" />
-      <entry key="M15" value="8.983877983010862" />
-      <entry key="M30" value="8.991933648965516" />
-      <entry key="H1" value="8.995965487846126" />
-      <entry key="H2" value="8.997982409638611" />
-      <entry key="H4" value="8.998991121232525" />
-      <entry key="D1" value="8.999831841928149" />
-      <entry key="W1" value="8.99997597713395" />
-    </decayedShown>
-  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 5
 }</component>
   <component name="ProjectId" id="3MvYG12tge6HQcZuPbPedANFKvG" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Gradle.CareerRecommendationSystem [:Main.main()].executor": "Run",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "master",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/yunus/IdeaProjects/CareerRecommendationSystem/src",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Gradle.CareerRecommendationSystem [:Main.main()].executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\yunus\IdeaProjects\CareerRecommendationSystem\src" />
-    </key>
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\yunus\IdeaProjects\CareerRecommendationSystem\src\main\java\careersystem" />
       <recent name="C:\Users\Jimmy\IdeaProjects\CareerRecommendationSystem" />
       <recent name="C:\Users\Jimmy\IdeaProjects\CareerRecommendationSystem\src" />
     </key>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
@@ -198,13 +119,9 @@
     <option name="localTasksCounter" value="4" />
     <servers />
   </component>
-  <component name="TypeScriptGeneratedFilesManager">
-    <option name="version" value="3" />
-  </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Progress so far" />
     <MESSAGE value="Update" />
-    <MESSAGE value="Update needs to be seperrated in folders" />
-    <option name="LAST_COMMIT_MESSAGE" value="Update needs to be seperrated in folders" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update" />
   </component>
 </project>

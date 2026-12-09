@@ -1,4 +1,4 @@
-package careerapp;
+package careersystem.Managers;
 
 
 /*
@@ -7,6 +7,14 @@ package careerapp;
  * handles registering logging in and logging out
  * keeps track of who is logged in
  */
+
+import careersystem.DataObjects.CareerAdviser;
+import careersystem.DataObjects.Role;
+import careersystem.DataObjects.Student;
+import careersystem.DataObjects.User;
+import careersystem.Exceptions.AuthenticationException;
+import careersystem.Exceptions.ValidationException;
+import careersystem.Validator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +28,7 @@ public class AccountManager {
     private User currentUser;
 
     public void register(String name, String email, String password, Role role) throws ValidationException {
-// if any of these fail no account is made
+    // if any of these fail no account is made
         Validator.checkNotBlank(name, "Name");
         Validator.checkEmail(email);
         Validator.checkPassword(password);
