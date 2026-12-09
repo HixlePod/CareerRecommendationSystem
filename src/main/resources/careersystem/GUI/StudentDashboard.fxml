@@ -1,0 +1,31 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+
+<!-- Tyler Constable 2506776 -->
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx = "http://javafx.com/fxml" fx:controller = "careersystem.GUI.StudentDashboardController">
+    <top>
+        <HBox spacing = "20" alignment = "CENTER">
+            <padding>
+                <Insets top = "15" right = "15" bottom = "15" left = "15"/>
+            </padding>
+            <!-- Welcome message at the top -->
+            <Label fx:id = "welcomeLabel"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing = "15" alignment = "CENTER">
+            <!-- This is the placeholder student menu text -->
+            <Label text = "Student menu"/>
+            <!-- this is the log out button -->
+            <Button text = "Log out" onAction = "#logoutSystem"/>
+        </VBox>
+    </center>
+</BorderPane>

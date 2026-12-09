@@ -5,19 +5,20 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ca440137-2a77-4514-8946-d50939e4982f" name="Changes" comment="Update">
-      <change afterPath="$PROJECT_DIR$/db.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/careersystem/GUI/AdviserDashboardController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/careersystem/GUI/App.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/careersystem/GUI/DashboardController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/careersystem/GUI/Launcher.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/careersystem/GUI/LoginController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/careersystem/GUI/SceneManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/careersystem/GUI/Session.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/careersystem/GUI/StudentDashboardController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/careersystem/GUI/Login.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/careersystem/GUI/StudentDashboard.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/API/CareerAPI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/API/CareerAPI.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/API/ResourceAPI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/API/ResourceAPI.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/API/SkillAPI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/API/SkillAPI.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/API/UserAPI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/API/UserAPI.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/DataObjects/Career.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/Career.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/DataObjects/Requirement.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/Requirement.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/DataObjects/Resource.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/Resource.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/DataObjects/Skill.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/Skill.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/Database/Database.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/Database/Database.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/Database/SchemaManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/Database/SchemaManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/career/system/aru/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,6 +51,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Class" />
+        <option value="FxmlFile" />
       </list>
     </option>
   </component>
@@ -60,21 +62,26 @@
   &quot;associatedIndex&quot;: 5
 }</component>
   <component name="ProjectId" id="3MvYG12tge6HQcZuPbPedANFKvG" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;Gradle.CareerRecommendationSystem [:Main.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.CareerRecommendationSystem [:careersystem.GUI.App.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.CareerRecommendationSystem [:careersystem.GUI.Launcher.main()].executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settingsdialog.project.gradle&quot;
   }
 }</component>
   <component name="RecentsManager">
@@ -118,6 +125,9 @@
     </task>
     <option name="localTasksCounter" value="4" />
     <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Progress so far" />
