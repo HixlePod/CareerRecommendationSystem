@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ca440137-2a77-4514-8946-d50939e4982f" name="Changes" comment="Update needs to be seperrated in folders" />
+    <list default="true" id="ca440137-2a77-4514-8946-d50939e4982f" name="Changes" comment="Update needs to be seperrated in folders">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -54,6 +56,65 @@
     "accountId": "33a3a269-9303-4ed1-89a9-2ad9eb7ca2f3"
   }
 }]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.050341404909809" />
+      <entry key="MS500" value="2.033824054382881" />
+      <entry key="S2" value="4.681969170594591" />
+      <entry key="S5" value="6.697628484604728" />
+      <entry key="S10" value="7.717932706130862" />
+      <entry key="S30" value="8.539169189573949" />
+      <entry key="S60" value="8.765088998646625" />
+      <entry key="M2" value="8.881395715041997" />
+      <entry key="M5" value="8.952279323984957" />
+      <entry key="M10" value="8.976092894261582" />
+      <entry key="M15" value="8.984051516273261" />
+      <entry key="M30" value="8.992020546407943" />
+      <entry key="H1" value="8.996008969312452" />
+      <entry key="H2" value="8.998004158563344" />
+      <entry key="H4" value="8.999001997743445" />
+      <entry key="D1" value="8.999833654964547" />
+      <entry key="W1" value="8.999976236146122" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.000352994622194" />
+      <entry key="MS500" value="2.0126871977811494" />
+      <entry key="S2" value="4.658288627123051" />
+      <entry key="S5" value="6.678993035272792" />
+      <entry key="S10" value="7.705923160378939" />
+      <entry key="S30" value="8.53439605737095" />
+      <entry key="S60" value="8.762593181133532" />
+      <entry key="M2" value="8.880119418463122" />
+      <entry key="M5" value="8.951761850175092" />
+      <entry key="M10" value="8.975832986125845" />
+      <entry key="M15" value="8.983877983010862" />
+      <entry key="M30" value="8.991933648965516" />
+      <entry key="H1" value="8.995965487846126" />
+      <entry key="H2" value="8.997982409638611" />
+      <entry key="H4" value="8.998991121232525" />
+      <entry key="D1" value="8.999831841928149" />
+      <entry key="W1" value="8.99997597713395" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 5
 }</component>
