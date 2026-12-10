@@ -5,13 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ca440137-2a77-4514-8946-d50939e4982f" name="Changes" comment="Update for UI">
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/CareerSkill.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/CareerSkill.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/LearningResource.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/LearningResource.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/careersystem/Managers/RecommendationManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/Managers/RecommendationManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/careersystem/Managers/ShortlistManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/Managers/ShortlistManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/careersystem/Tests/RecommendationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/Tests/RecommendationTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
