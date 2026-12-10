@@ -9,6 +9,8 @@ import javafx.scene.control.TextField;
 import careersystem.DataObjects.User;
 import careersystem.Exceptions.AuthenticationException;
 
+import java.sql.SQLException;
+
 public class LoginController {
 
     // connects the java to the fxml file so the code can read whats inputted in the log in boxes
@@ -27,7 +29,16 @@ public class LoginController {
         } catch (AuthenticationException e) {
             // if yunuses login() doesnt return a user, show the error message on screen instead of crashing
             errorLabel.setText(e.getMessage());
+        } catch (SQLException | IllegalStateException e) {
+            // if the database cant be reached show that instead of crashing
+            errorLabel.setText("Could not connect to the database: " + e.getMessage());
         }
 
+    }
+
+    // runs when the create account button is pressed
+    @FXML
+    public void openRegister() {
+        SceneManager.switchTo("Register.fxml", "Create account");
     }
 }

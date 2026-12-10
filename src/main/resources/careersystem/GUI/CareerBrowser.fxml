@@ -44,6 +44,8 @@
             <Label fx:id = "descriptionLabel" wrapText = "true"/>
             <Label text = "Skills needed"/>
             <ListView fx:id = "skillsList"/>
+            <!-- only shows for students, adds the selected career to their shortlist -->
+            <Button fx:id = "shortlistButton" text = "Add to shortlist" onAction = "#addToShortlist"/>
         </VBox>
     </right>
 </BorderPane>

@@ -1,0 +1,41 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+
+<!-- Tyler Constable 2506776 -->
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+
+<GridPane xmlns:fx = "http://javafx.com/fxml" fx:controller = "careersystem.GUI.RegisterController" alignment = "CENTER" hgap = "10" vgap = "10">
+    <!-- row 0: name -->
+    <Label text = "Name" GridPane.columnIndex = "0" GridPane.rowIndex = "0"/>
+    <TextField fx:id = "nameField" GridPane.columnIndex = "1" GridPane.rowIndex = "0"/>
+
+    <!-- row 1: email -->
+    <Label text = "Email" GridPane.columnIndex = "0" GridPane.rowIndex = "1"/>
+    <TextField fx:id = "emailField" GridPane.columnIndex = "1" GridPane.rowIndex = "1"/>
+
+    <!-- row 2: password -->
+    <Label text = "Password" GridPane.columnIndex = "0" GridPane.rowIndex = "2"/>
+    <PasswordField fx:id = "passwordField" promptText = "At least 8 characters" GridPane.columnIndex = "1" GridPane.rowIndex = "2"/>
+
+    <!-- row 3: password again so typos get caught -->
+    <Label text = "Confirm password" GridPane.columnIndex = "0" GridPane.rowIndex = "3"/>
+    <PasswordField fx:id = "confirmField" GridPane.columnIndex = "1" GridPane.rowIndex = "3"/>
+
+    <!-- row 4: student or career adviser -->
+    <Label text = "Role" GridPane.columnIndex = "0" GridPane.rowIndex = "4"/>
+    <ComboBox fx:id = "roleBox" GridPane.columnIndex = "1" GridPane.rowIndex = "4"/>
+
+    <!-- row 5: buttons -->
+    <HBox spacing = "10" GridPane.columnIndex = "1" GridPane.rowIndex = "5">
+        <Button text = "Create account" onAction = "#registerAccount"/>
+        <Button text = "Back" onAction = "#backToLogin"/>
+    </HBox>
+    <!-- row 6: messages, red for errors and green when it works -->
+    <Label fx:id = "messageLabel" style = "-fx-text-fill: red;" GridPane.columnIndex = "1" GridPane.rowIndex = "6"/>
+</GridPane>

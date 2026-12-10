@@ -15,10 +15,12 @@
 
     <!-- row 1: password -->
     <Label text = "Password" GridPane.columnIndex = "0" GridPane.rowIndex = "1"/>
-    <PasswordField fx:id = "passwordField" GridPane.columnIndex = "1" GridPane.rowIndex = "1"/>
+    <PasswordField fx:id = "passwordField" onAction = "#loginSystem" GridPane.columnIndex = "1" GridPane.rowIndex = "1"/>
 
     <!-- row 2: button -->
     <Button text = "Log in" onAction = "#loginSystem" GridPane.columnIndex = "1" GridPane.rowIndex = "2"/>
-    <!-- row 3: error messages coloured red -->
-    <Label fx:id = "errorLabel" style = "-fx-text-fill: red;" GridPane.columnIndex = "1" GridPane.rowIndex = "3"/>
+    <!-- row 3: button to make a new account -->
+    <Button text = "Create account" onAction = "#openRegister" GridPane.columnIndex = "1" GridPane.rowIndex = "3"/>
+    <!-- row 4: error messages coloured red -->
+    <Label fx:id = "errorLabel" style = "-fx-text-fill: red;" GridPane.columnIndex = "1" GridPane.rowIndex = "4"/>
 </GridPane>

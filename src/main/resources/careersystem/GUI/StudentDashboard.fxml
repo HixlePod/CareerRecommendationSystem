@@ -15,19 +15,29 @@
             <padding>
                 <Insets top = "15" right = "15" bottom = "15" left = "15"/>
             </padding>
-            <!-- Welcome message at the top -->
+            <!-- welcome message at the top -->
             <Label fx:id = "welcomeLabel"/>
         </HBox>
     </top>
 
     <center>
         <VBox spacing = "15" alignment = "CENTER">
-            <!-- This is the placeholder student menu text -->
+            <!-- this is the student menu text -->
             <Label text = "Student menu"/>
+            <!-- this is the my profile button -->
+            <Button text = "My profile" onAction = "#openProfile" prefWidth = "200"/>
             <!-- this is the browse careers button -->
-            <Button text="Browse careers" onAction="#openCareers"/>
+            <Button text = "Browse careers" onAction = "#openCareers" prefWidth = "200"/>
+            <!-- this is the recommendations button -->
+            <Button text = "My recommendations" onAction = "#openRecommendations" prefWidth = "200"/>
+            <!-- this is the shortlist button -->
+            <Button text = "My shortlist" onAction = "#openShortlist" prefWidth = "200"/>
+            <!-- this is the change password button -->
+            <Button text = "Change password" onAction = "#changePassword" prefWidth = "200"/>
+            <!-- this is the delete account button -->
+            <Button text = "Delete account" onAction = "#deleteAccount" prefWidth = "200"/>
             <!-- this is the log out button -->
-            <Button text = "Log out" onAction = "#logoutSystem"/>
+            <Button text = "Log out" onAction = "#logoutSystem" prefWidth = "200"/>
         </VBox>
     </center>
 </BorderPane>

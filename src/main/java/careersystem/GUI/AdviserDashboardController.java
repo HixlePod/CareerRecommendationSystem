@@ -13,4 +13,17 @@ public class AdviserDashboardController extends DashboardController {
     public void openManageCareers() {
         SceneManager.switchTo("ManageCareers.fxml", "Manage careers");
     }
+
+    // sends the adviser to the manage learning resources screen
+    @FXML
+    public void openManageResources() {
+        SceneManager.switchTo("ManageResources.fxml", "Manage resources");
+    }
+
+    // sends the adviser to the recommendations screen where they pick a student to look at
+    // same screen the students use, it changes depending on who is logged in
+    @FXML
+    public void openStudentRecommendations() {
+        SceneManager.switchTo("Recommendations.fxml", "Student recommendations");
+    }
 }
