@@ -52,4 +52,10 @@ public abstract class User {
     }
 
     public Role getRole() { return role; }
+
+    // overrides the normal toString so drop down boxes show the name and email
+    @Override
+    public String toString() {
+        return name + " (" + email + ")";
+    }
 }

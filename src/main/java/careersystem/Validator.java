@@ -33,4 +33,13 @@ public class Validator {
             throw new ValidationException("Password must be at least 8 characters");
         }
     }
+    // links can be left empty but if there is one it has to be a web address
+    public static void checkLink(String link) throws ValidationException {
+        if (link == null || link.isBlank()) {
+            return;
+        }
+        if (!link.startsWith("http://") && !link.startsWith("https://")) {
+            throw new ValidationException("Link must start with http:// or https://");
+        }
+    }
 }

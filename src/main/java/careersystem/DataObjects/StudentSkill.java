@@ -36,4 +36,10 @@ public class StudentSkill {
             throw new ValidationException("Rating must be between " + MIN_RATING + " and " + MAX_RATING);
         }
     }
+
+    // overrides the normal toString so the skill list shows the name and rating
+    @Override
+    public String toString() {
+        return skill.getName() + " - " + rating + "/" + MAX_RATING;
+    }
 }

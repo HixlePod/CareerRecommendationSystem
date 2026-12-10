@@ -5,13 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ca440137-2a77-4514-8946-d50939e4982f" name="Changes" comment="Update for UI">
-      <change afterPath="$PROJECT_DIR$/src/main/java/careersystem/GUI/CareerBrowserController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/careersystem/GUI/CareerBrowser.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/careersystem/Managers/ProfileManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/careersystem/Managers/SkillManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/careersystem/GUI/AdviserDashboardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/GUI/AdviserDashboardController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/careersystem/GUI/DashboardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/GUI/DashboardController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/careersystem/GUI/AdviserDashboard.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/careersystem/GUI/AdviserDashboard.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/careersystem/GUI/StudentDashboard.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/careersystem/GUI/StudentDashboard.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/Qualification.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/Qualification.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/StudentSkill.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/StudentSkill.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/DataObjects/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/careersystem/Validator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/careersystem/Validator.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,12 +58,12 @@
     &quot;assignee&quot;: &quot;TJ-Constable&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/HixlePod/CareerRecommendationSystem.git&quot;,
-    &quot;accountId&quot;: &quot;aeab3f74-b714-4f05-8269-39b513e4e4f0&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/HixlePod/CareerRecommendationSystem.git",
+    "accountId": "33a3a269-9303-4ed1-89a9-2ad9eb7ca2f3"
   }
-}</component>
+}]]></component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 5
 }</component>
@@ -83,9 +84,14 @@
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
     &quot;settings.editor.selected.configurable&quot;: &quot;reference.settingsdialog.project.gradle&quot;
   }
 }</component>
@@ -94,6 +100,13 @@
       <recent name="C:\Users\Jimmy\IdeaProjects\CareerRecommendationSystem" />
       <recent name="C:\Users\Jimmy\IdeaProjects\CareerRecommendationSystem\src" />
     </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
+      </set>
+    </attachedChunks>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
@@ -141,6 +154,17 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Progress so far" />
