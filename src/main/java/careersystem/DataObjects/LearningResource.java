@@ -37,4 +37,13 @@ public class LearningResource {
 
     public Skill getSkill() { return skill; }
     public void setSkill(Skill skill) { this.skill = skill; }
+
+    // Shows the resource title and link in lists on screen
+    @Override
+    public String toString() {
+        if (link == null || link.isBlank()) {
+            return title + " (" + skill.getName() + ")";
+        }
+        return title + " (" + skill.getName() + ") - " + link;
+    }
 }

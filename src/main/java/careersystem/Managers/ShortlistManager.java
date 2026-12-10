@@ -10,51 +10,42 @@ import careersystem.DataObjects.Student;
 import careersystem.Exceptions.ValidationException;
 
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 // Manage careers saved to the students shortlist
+// Shortlists are saved in the database so they are still there after logging out
 public class ShortlistManager {
-    // Stores each shortlist based on the users ID
-    private final Map<Integer, List<Career>> shortlists = new HashMap<>();
     // Adds a career to the shortlist
 
-    public void addCareer(Student student, Career career) throws ValidationException {
-        List<Career> shortlist = getShortlist(student);
+    public void addCareer(Student student, Career career) throws ValidationException, SQLException {
+        // Checks a career has been chosen
+        if (career == null) {
+            throw new ValidationException("Select a career first");
+        }
         // Checks if career is already in the shortlist
-        for (Career saved : shortlist) {
+        for (Career saved : getShortlist(student)) {
             if (saved.getCareerId() == career.getCareerId()) {
                 throw new ValidationException(career.getTitle() + " is already in your shortlist");
             }
         }
-        // Adds and saves the updated shortlist
-        shortlist.add(career);
-        shortlists.put(student.getUserId(), shortlist);
+        // Adds and saves the career to the database
+        ShortlistAPI.addCareer(student.getUserId(), career.getCareerId());
     }
 
 
     // Removes a career from the student's shortlist
-    public void removeCareer(Student student, Career career) {
-        List<Career> remaining = new ArrayList<>();
-        // Keeps every career except what is being removed
-        for (Career saved : getShortlist(student)) {
-            if (saved.getCareerId() != career.getCareerId()) {
-                remaining.add(saved);
-            }
+    public void removeCareer(Student student, Career career) throws ValidationException, SQLException {
+        // Checks a career has been chosen
+        if (career == null) {
+            throw new ValidationException("Select a career to remove");
         }
-        // Save updated shortlist
-        shortlists.put(student.getUserId(), remaining);
+        // Removes the career from the database
+        ShortlistAPI.removeCareer(student.getUserId(), career.getCareerId());
     }
 
     // Returns the shortlist
-    public List<Career> getShortlist(Student student) {
-        // Return empty list if nothing is saved
-        if (!shortlists.containsKey(student.getUserId())) {
-            return new ArrayList<>();
-        }
-        // Returns a copy of the shortlist
-        return new ArrayList<>(shortlists.get(student.getUserId()));
+    public List<Career> getShortlist(Student student) throws ValidationException, SQLException {
+        // Returns the student's saved careers from the database
+        return ShortlistAPI.getShortlist(student.getUserId());
     }
 }
