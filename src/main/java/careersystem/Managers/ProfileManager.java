@@ -4,103 +4,76 @@ package careersystem.Managers;
 /*
  * name yunus
  * student id 2509986
- * handles registering logging in and logging out
- * keeps track of who is logged in
- * accounts are now saved in the database using jimmys user api
+ * handles changes to a students profile
+ * saves qualifications interests preferences and skill ratings to the database
  */
 
+import careersystem.API.SkillAPI;
 import careersystem.API.UserAPI;
-import careersystem.DataObjects.CareerAdviser;
-import careersystem.DataObjects.Role;
+import careersystem.DataObjects.Qualification;
+import careersystem.DataObjects.Skill;
 import careersystem.DataObjects.Student;
-import careersystem.DataObjects.User;
-import careersystem.Exceptions.AuthenticationException;
 import careersystem.Exceptions.ValidationException;
-import careersystem.Utils.PasswordHasher;
 import careersystem.Validator;
 
 import java.sql.SQLException;
 
-// handles registering logging in and logging out
-public class AccountManager {
-    // the users used to be kept in a list here but now they are saved in the database
-    // null means nobody is logged in
-    private User currentUser;
+// every change is checked first then saved to the database then the student object is updated
+// so the screen and the database always show the same thing
+public class ProfileManager {
 
-    public void register(String name, String email, String password, Role role)
+    // adds a new skill or changes the rating if they already have it
+    public void saveSkill(Student student, String skillName, int rating) throws ValidationException, SQLException {
+        Skill skill = SkillManager.findOrCreate(skillName);
+        // this checks the rating is 1 to 5 before anything is saved
+        student.addOrUpdateSkill(skill, rating);
+        SkillAPI.setStudentSkill(student.getUserId(), skill.getSkillId(), rating);
+    }
+
+    public void addInterest(Student student, String interest) throws ValidationException, SQLException {
+        Validator.checkNotBlank(interest, "Interest");
+        String trimmed = interest.trim();
+        // stops the same interest being added twice
+        for (String saved : student.getInterests()) {
+            if (saved.equalsIgnoreCase(trimmed)) {
+                throw new ValidationException(trimmed + " is already one of your interests");
+            }
+        }
+        UserAPI.addInterest(student.getUserId(), trimmed);
+        student.addInterest(trimmed);
+    }
+
+    public void removeInterest(Student student, String interest) throws ValidationException, SQLException {
+        if (interest == null) {
+            throw new ValidationException("Select an interest to remove");
+        }
+        UserAPI.removeInterest(student.getUserId(), interest);
+        student.removeInterest(interest);
+    }
+
+    public void addQualification(Student student, String title, String institution, String level)
             throws ValidationException, SQLException {
-        // if any of these fail no account is made
-        Validator.checkNotBlank(name, "Name");
-        Validator.checkEmail(email);
-        Validator.checkPassword(password);
-        if (role == null) {
-            throw new ValidationException("Choose a role");
-        }
-        if (UserAPI.findByEmail(email.trim()) != null) {
-            throw new ValidationException("That email is already registered");
-        }
-
-        // the password is hashed so the real one is never saved
-        String hashed = PasswordHasher.hash(password);
-        // id is 0 for now because the database gives it the real one
-        User user;
-        if (role == Role.STUDENT) {
-            user = new Student(0, name.trim(), email.trim(), hashed);
-        } else {
-            user = new CareerAdviser(0, name.trim(), email.trim(), hashed);
-        }
-        UserAPI.addUser(user);
+        Validator.checkNotBlank(title, "Qualification title");
+        Validator.checkNotBlank(institution, "Institution");
+        Validator.checkNotBlank(level, "Level");
+        // id is 0 until the database gives it one
+        Qualification q = new Qualification(0, title.trim(), institution.trim(), level.trim());
+        UserAPI.addQualification(student.getUserId(), q);
+        student.addQualification(q);
     }
 
-    public User login(String email, String password) throws AuthenticationException, SQLException {
-        if (email == null || email.isBlank() || password == null || password.isBlank()) {
-            throw new AuthenticationException("Enter your email and password");
+    public void removeQualification(Student student, Qualification q) throws ValidationException, SQLException {
+        if (q == null) {
+            throw new ValidationException("Select a qualification to remove");
         }
-        User user = UserAPI.findByEmail(email.trim());
-        // checks the typed password against the hashed one in the database
-        if (user == null || !PasswordHasher.verify(password, user.getPassword())) {
-            // same message for both so nobody can work out which emails have accounts
-
-            throw new AuthenticationException("Email or password is incorrect");
-        }
-        currentUser = user;
-        return user;
+        UserAPI.deleteQualification(q.getQualificationId());
+        student.removeQualification(q);
     }
 
-    public void logout() { currentUser = null; }
-
-    public User getCurrentUser() { return currentUser; }
-
-    // role based access
-    // stops someone opening a screen that is not for their role
-    public void checkRole(Role role) throws AuthenticationException {
-        if (currentUser == null || currentUser.getRole() != role) {
-            throw new AuthenticationException("You do not have access to this page");
-        }
-    }
-
-    // they have to type their old password first so someone else cant change it
-    public void changePassword(String oldPassword, String newPassword)
-            throws AuthenticationException, ValidationException, SQLException {
-        if (currentUser == null) {
-            throw new AuthenticationException("You need to log in first");
-        }
-        if (oldPassword == null || !PasswordHasher.verify(oldPassword, currentUser.getPassword())) {
-            throw new AuthenticationException("Current password is incorrect");
-        }
-        Validator.checkPassword(newPassword);
-        String hashed = PasswordHasher.hash(newPassword);
-        UserAPI.updatePassword(currentUser.getUserId(), hashed);
-        currentUser.setPassword(hashed);
-    }
-
-    // deletes the logged in account and everything linked to it then logs out
-    // the database removes their profile skills and shortlist as well
-    public void deleteAccount() throws AuthenticationException, SQLException {
-        if (currentUser == null) {
-            throw new AuthenticationException("You need to log in first");
-        }
-        UserAPI.deleteUser(currentUser.getUserId());
-        logout();
+    // preferences can be left empty so there is no blank check here
+    public void savePreferences(Student student, String preferences) throws SQLException {
+        String text = preferences == null ? "" : preferences.trim();
+        UserAPI.updatePreferences(student.getUserId(), text);
+        student.setPreferences(text);
     }
 }
