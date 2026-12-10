@@ -24,6 +24,8 @@
         <VBox spacing = "15" alignment = "CENTER">
             <!-- This is the placeholder student menu text -->
             <Label text = "Student menu"/>
+            <!-- this is the browse careers button -->
+            <Button text="Browse careers" onAction="#openCareers"/>
             <!-- this is the log out button -->
             <Button text = "Log out" onAction = "#logoutSystem"/>
         </VBox>

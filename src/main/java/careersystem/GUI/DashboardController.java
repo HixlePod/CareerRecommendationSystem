@@ -21,5 +21,13 @@ public abstract class DashboardController {
     public void logoutSystem() {
         Session.getSavedAccount().logout();
         SceneManager.switchTo("Login.fxml", "Login");
+
+        }
+
+    // switches the scene to career browser when the button is pressed, written here so both dashboards inherit it
+    @FXML
+    public void openCareers() {
+        SceneManager.switchTo("CareerBrowser.fxml", "Careers");
+
     }
 }
