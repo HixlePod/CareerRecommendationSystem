@@ -42,8 +42,7 @@ public class Database {
         Path path = Paths.get(CONFIG_FILE);
         if (!Files.exists(path)) {
             throw new IllegalStateException(
-                    "Cannot find " + CONFIG_FILE + " in " + Paths.get("").toAbsolutePath() + ". "
-                            + "Copy db.properties.example to db.properties and fill in your details.");
+                    "Cannot find " + CONFIG_FILE + " in " + Paths.get("").toAbsolutePath() + ". Copy db.properties.example to db.properties and fill in your details.");
         }
 
         Properties props = new Properties();
