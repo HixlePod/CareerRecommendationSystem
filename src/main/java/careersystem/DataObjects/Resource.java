@@ -1,6 +1,8 @@
 package careersystem.DataObjects;
 
 /**
+ * A learning resource with a title and description represented as an object.
+ *
  * @author Jimmy Gall. Student ID: 2408313
  * @version 1.0
  */

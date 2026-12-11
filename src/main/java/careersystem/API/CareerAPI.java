@@ -10,6 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * API to manage the Career table of the database.
+ *
  * @author Jimmy Gall. Student ID: 2408313
  * @version 1.0
  */
@@ -17,6 +19,15 @@ public class CareerAPI {
 
     private static final String CAREER_SELECT = "SELECT career_id, title, description, category FROM Careers ";
 
+    /**
+     * Create a new career profile
+     *
+     * @param title
+     * @param description
+     * @param category
+     * @throws SQLException
+     * @throws ValidationException
+     */
     public static void addCareer(String title, String description, String category)
             throws SQLException, ValidationException {
 
@@ -35,6 +46,13 @@ public class CareerAPI {
         }
     }
 
+    /**
+     * Returns every career, sorted by title.
+     *
+     * @return Returns every career, sorted by title
+     * @throws SQLException
+     * @throws ValidationException
+     */
     public static List<Career> getAllCareers() throws SQLException, ValidationException {
 
         List<Career> careers = new ArrayList<>();
@@ -53,6 +71,14 @@ public class CareerAPI {
         return careers;
     }
 
+    /**
+     * Returns one career with its required skills loaded.
+     *
+     * @param id
+     * @return The career
+     * @throws SQLException
+     * @throws ValidationException
+     */
     public static Career getCareer(int id) throws SQLException, ValidationException {
 
         try (Connection con = Database.getConnection();
@@ -71,6 +97,16 @@ public class CareerAPI {
         }
     }
 
+    /**
+     * Changes the details of an existing career.
+     *
+     * @param id
+     * @param title
+     * @param description
+     * @param category
+     * @throws SQLException
+     * @throws ValidationException
+     */
     public static void updateCareer(int id, String title, String description, String category)
             throws SQLException, ValidationException {
 
@@ -90,7 +126,12 @@ public class CareerAPI {
         }
     }
 
-    // Delete a career from the database. Delete part of CRUD.
+    /**
+     * Deletes a career.
+     *
+     * @param id
+     * @throws SQLException
+     */
     public static void deleteCareer(int id) throws SQLException {
 
         String SQL = "DELETE FROM Careers WHERE career_id = ?";
@@ -101,6 +142,15 @@ public class CareerAPI {
         }
     }
 
+    /**
+     * Sets how much of a skill a career needs.
+     *
+     * @param careerId
+     * @param skillId
+     * @param requiredLevel
+     * @throws SQLException
+     * @throws ValidationException
+     */
     public static void setRequirement(int careerId, int skillId, int requiredLevel)
             throws SQLException, ValidationException {
 
@@ -121,6 +171,13 @@ public class CareerAPI {
         }
     }
 
+    /**
+     * Returns the skill requirements for one career.
+     *
+     * @param careerId
+     * @return
+     * @throws SQLException
+     */
     public static List<Requirement> getRequirements(int careerId) throws SQLException {
 
         List<Requirement> requirements = new ArrayList<>();
@@ -146,7 +203,13 @@ public class CareerAPI {
         return requirements;
     }
 
-    // Delete: remove one skill requirement from a career.
+    /**
+     * Removes one skill requirement from a career.
+     *
+     * @param careerId
+     * @param skillId
+     * @throws SQLException
+     */
     public static void removeRequirement(int careerId, int skillId) throws SQLException {
 
         String SQL = "DELETE FROM Career_Skill_Requirements WHERE career_id = ? AND skill_id = ?";
@@ -158,6 +221,13 @@ public class CareerAPI {
         }
     }
 
+    /**
+     * Converts the current row of a career result set into a Career object.
+     *
+     * @param rs
+     * @return
+     * @throws SQLException
+     */
     private static Career mapCareer(ResultSet rs) throws SQLException {
         return new Career(
                 rs.getInt("career_id"),
@@ -166,6 +236,14 @@ public class CareerAPI {
                 rs.getString("category"));
     }
 
+    /**
+     * Loads the required skills of a career into the career object.
+     *
+     * @param con
+     * @param career
+     * @throws SQLException
+     * @throws ValidationException
+     */
     private static void loadRequirements(Connection con, Career career) throws SQLException, ValidationException {
 
         String SQL = "SELECT s.skill_id, s.skill_name, r.required_level "

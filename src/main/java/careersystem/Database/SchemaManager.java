@@ -4,11 +4,16 @@ import java.sql.*;
 import java.util.List;
 
 /**
+ * Creates and updates the database schema
+ *
  * @author Jimmy Gall. Student ID: 2408313
  * @version 1.0
  */
 public class SchemaManager {
 
+    /**
+     * The ordered list of schema steps to update the database.
+     */
     private static final List<String> STEPS = List.of(
 
             """
@@ -110,6 +115,10 @@ public class SchemaManager {
             """
     );
 
+    /**
+     * Creates the database if it was missing, then runs all the steps in the schema that has not been recorded in the SchemaVersion
+     * @throws SQLException if the server cannot be reached.
+     */
     static void upgrade() throws SQLException {
 
         // Step A: create the database. This connects to the server without naming a database.

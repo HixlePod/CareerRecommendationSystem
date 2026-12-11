@@ -12,6 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * API to manage the Resource table of the database.
+ *
  * @author Jimmy Gall. Student ID: 2408313
  * @version 1.0
  */
@@ -19,7 +21,15 @@ public class ResourceAPI {
 
     private static final String RESOURCE_SELECT = "SELECT r.resource_id, r.title, r.link, s.skill_id, s.skill_name FROM Resources r JOIN Skills s ON r.skill_id = s.skill_id ";
 
-    // Create: add a new learning resource.
+    /**
+     * Adds a learning resource for a skill.
+     *
+     * @param title
+     * @param link
+     * @param skillId
+     * @throws SQLException
+     * @throws ValidationException
+     */
     public static void addResource(String title, String link, int skillId)
             throws SQLException, ValidationException {
 
@@ -37,7 +47,12 @@ public class ResourceAPI {
         }
     }
 
-    // Read: get every resource.
+    /**
+     * Returns every resource, sorted by title.
+     *
+     * @return All resources ordered by title.
+     * @throws SQLException
+     */
     public static List<LearningResource> getResources() throws SQLException {
 
         List<LearningResource> resources = new ArrayList<>();
@@ -54,7 +69,13 @@ public class ResourceAPI {
         return resources;
     }
 
-    // Read: get one resource by ID, or null if it does not exist.
+    /**
+     * Returns one resource.
+     *
+     * @param id
+     * @return The resource
+     * @throws SQLException
+     */
     public static LearningResource getResource(int id) throws SQLException {
 
         try (Connection con = Database.getConnection();
@@ -72,7 +93,13 @@ public class ResourceAPI {
         return null;
     }
 
-    // Read: the resources that help with a given skill. Used when suggesting learning for skill gaps.
+    /**
+     * Returns the resources linked to one skill. Used when suggesting learning for skill gaps.
+     *
+     * @param skillId
+     * @return The matching resources, or an empty list if there are none
+     * @throws SQLException
+     */
     public static List<LearningResource> getResourcesForSkill(int skillId) throws SQLException {
 
         List<LearningResource> resources = new ArrayList<>();
@@ -92,7 +119,16 @@ public class ResourceAPI {
         return resources;
     }
 
-    // Update: change a resource's details.
+    /**
+     * Changes a resource's details.
+     *
+     * @param id
+     * @param title
+     * @param link
+     * @param skillId
+     * @throws SQLException
+     * @throws ValidationException
+     */
     public static void updateResource(int id, String title, String link, int skillId)
             throws SQLException, ValidationException {
 
@@ -111,7 +147,12 @@ public class ResourceAPI {
         }
     }
 
-    // Delete: remove a resource and its skill links (ON DELETE CASCADE).
+    /**
+     * Deletes a resource.
+     *
+     * @param id
+     * @throws SQLException
+     */
     public static void deleteResource(int id) throws SQLException {
 
         String SQL = "DELETE FROM Resources WHERE resource_id = ?";
@@ -122,7 +163,13 @@ public class ResourceAPI {
         }
     }
 
-    // Link: say that a resource helps develop a skill.
+    /**
+     * Records that a resource helps develop a skill.
+     *
+     * @param resourceId
+     * @param skillId
+     * @throws SQLException
+     */
     public static void linkResourceToSkill(int resourceId, int skillId) throws SQLException {
 
         String SQL = "INSERT INTO Skill_Resources (skill_id, resource_id) VALUES (?, ?)";
@@ -134,7 +181,13 @@ public class ResourceAPI {
         }
     }
 
-    // Helper: turns one database row into a Resource object. Avoids repeating this code.
+    /**
+     * Converts the current row of a resource result set into a LearningResource object.
+     *
+     * @param rs
+     * @return the resource object, with its linked skill
+     * @throws SQLException
+     */
     private static LearningResource mapResource(ResultSet rs) throws SQLException {
         Skill skill = new Skill(rs.getInt("skill_id"), rs.getString("skill_name"));
         return new LearningResource(

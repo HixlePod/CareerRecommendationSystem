@@ -12,12 +12,20 @@ import java.util.List;
 import java.util.Map;
 
 /**
+ * API to manage the Skill table of the database.
+ *
  * @author Jimmy Gall. Student ID: 2408313
  * @version 1.0
  */
 public class SkillAPI {
 
-    // Create: add a new skill
+    /**
+     * Adds a skill to the catalogue.
+     *
+     * @param name
+     * @throws SQLException
+     * @throws ValidationException
+     */
     public static void addSkill(String name) throws SQLException, ValidationException {
 
         Validator.checkNotBlank(name, "Skill name");
@@ -32,7 +40,12 @@ public class SkillAPI {
         }
     }
 
-    // Read: get every skill
+    /**
+     * Returns every skill in the catalogue, sorted by name.
+     *
+     * @return all skills, or an empty list if there are none
+     * @throws SQLException
+     */
     public static List<Skill> getSkills() throws SQLException {
 
         List<Skill> skills = new ArrayList<>();
@@ -51,7 +64,14 @@ public class SkillAPI {
         return skills;
     }
 
-    // Update: change a skill's name and category.
+    /**
+     * Renames a skill. Links to the skill are kept, because they use its ID.
+     *
+     * @param id
+     * @param name
+     * @throws SQLException
+     * @throws ValidationException
+     */
     public static void updateSkill(int id, String name) throws SQLException, ValidationException {
 
         Validator.checkNotBlank(name, "Skill name");
@@ -67,7 +87,13 @@ public class SkillAPI {
         }
     }
 
-    // Delete: remove a skill. Related rows are removed automatically (ON DELETE CASCADE).
+    /**
+     * Deletes a skill. Every rating, career requirement and learning resource that uses the skill
+     * is also deleted (ON DELETE CASCADE).
+     *
+     * @param id
+     * @throws SQLException
+     */
     public static void deleteSkill(int id) throws SQLException {
 
         String SQL = "DELETE FROM Skills WHERE skill_id = ?";
@@ -78,7 +104,14 @@ public class SkillAPI {
         }
     }
 
-    // Create or update a student's rating (1 to 5) for a skill.
+    /**
+     * Creates or updates a student's rating for a skill.
+     *
+     * @param userId
+     * @param skillId
+     * @param proficiency
+     * @throws SQLException
+     */
     public static void setStudentSkill(int userId, int skillId, int proficiency) throws SQLException {
 
         if (proficiency < 1 || proficiency > 5) {
@@ -97,7 +130,13 @@ public class SkillAPI {
         }
     }
 
-    // Read a student skills.
+    /**
+     * Returns a student's skill ratings, keyed by skill name.
+     *
+     * @param userId
+     * @return a map from skill name to rating (1 to 5), empty if the student has rated nothing
+     * @throws SQLException
+     */
     public static Map<String, Integer> getStudentSkills(int userId) throws SQLException {
 
         Map<String, Integer> ratings = new HashMap<>();

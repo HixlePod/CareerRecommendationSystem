@@ -11,13 +11,17 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 /**
+ * Provides database connection for the whole application.
+ *
  * @author Jimmy Gall. Student ID: 2408313
  * @version 1.0
  */
 public class Database {
 
+    /** Settings file */
     private static final String CONFIG_FILE = "db.properties";
 
+    /** Full server address, Database name, URL, Username and password. Is loaded later on. */
     static String SERVER_URL;
     static String DB_NAME;
     static String URL;
@@ -27,6 +31,12 @@ public class Database {
     private static boolean configLoaded = false;
     private static boolean schemaChecked = false;
 
+    /**
+     * Returns a new connection to the application database.
+     *
+     * @return
+     * @throws SQLException
+     */
     public static Connection getConnection() throws SQLException {
         loadConfig();
         ensureSchema();
@@ -34,6 +44,9 @@ public class Database {
         return DriverManager.getConnection(URL, USERNAME, PASSWORD);
     }
 
+    /**
+     * Reads db.properties once and stores the current settings in the variables above.
+     */
     private static void loadConfig() {
         if (configLoaded) {
             return;
@@ -67,6 +80,11 @@ public class Database {
         configLoaded = true;
     }
 
+    /**
+     * Runs the schema upgrade first before connecting to the database.
+     * The Synchronized keyword prevents two threads from upgrading the database at once.
+     * @throws SQLException Upgrade failed.
+     */
     private static synchronized void ensureSchema() throws SQLException {
         if (!schemaChecked) {
             SchemaManager.upgrade();

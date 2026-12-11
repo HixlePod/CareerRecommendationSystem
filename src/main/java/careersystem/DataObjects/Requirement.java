@@ -1,6 +1,8 @@
 package careersystem.DataObjects;
 
 /**
+ * One skill requirement of a career: The skill and the level a student needs in it as an object.
+ *
  * @author Jimmy Gall. Student ID: 2408313
  * @version 1.0
  */

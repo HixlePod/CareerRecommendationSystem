@@ -9,11 +9,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * API to manage the Shortlist table of the database.
+ *
  * @author Jimmy Gall. Student ID: 2408313
  * @version 1.0
  */
 public class ShortlistAPI {
 
+    /**
+     * Adds a career to a student's shortlist.
+     *
+     * @param userId
+     * @param careerId
+     * @throws SQLException
+     * @throws ValidationException
+     */
     public static void addCareer(int userId, int careerId) throws SQLException, ValidationException {
 
         String SQL = "INSERT INTO Shortlist (user_id, career_id) VALUES (?, ?)";
@@ -27,6 +37,13 @@ public class ShortlistAPI {
         }
     }
 
+    /**
+     * Removes a career from a student's shortlist.
+     *
+     * @param userId
+     * @param careerId
+     * @throws SQLException
+     */
     public static void removeCareer(int userId, int careerId) throws SQLException {
 
         String SQL = "DELETE FROM Shortlist WHERE user_id = ? AND career_id = ?";
@@ -38,6 +55,14 @@ public class ShortlistAPI {
         }
     }
 
+    /**
+     * Returns a student's shortlisted careers, sorted by title, each with its requirements loaded.
+     *
+     * @param userId
+     * @return the shortlisted careers, or an empty list if there are none
+     * @throws SQLException
+     * @throws ValidationException
+     */
     public static List<Career> getShortlist(int userId) throws SQLException, ValidationException {
 
         List<Integer> careerIds = new ArrayList<>();
