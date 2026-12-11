@@ -1,0 +1,60 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+
+<!-- Tyler Constable 2506776 -->
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx = "http://javafx.com/fxml" fx:controller = "careersystem.GUI.ManageResourcesController">
+    <top>
+        <HBox spacing = "20" alignment = "CENTER_LEFT">
+            <padding>
+                <Insets top = "15" right = "15" bottom = "15" left = "15"/>
+            </padding>
+            <!-- adding the button in the top left and messages next to it -->
+            <Button text = "Back" onAction = "#backToDashboard"/>
+            <Label fx:id = "messageLabel" style = "-fx-text-fill: red;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TableView fx:id = "resourceTable">
+            <columns>
+                <!-- every learning resource in the database -->
+                <TableColumn fx:id = "titleColumn" text = "Title" prefWidth = "200"/>
+                <TableColumn fx:id = "skillColumn" text = "Skill" prefWidth = "120"/>
+                <TableColumn fx:id = "linkColumn" text = "Link" prefWidth = "200"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <right>
+        <VBox fx:id = "formBox" spacing = "8" prefWidth = "300">
+            <padding>
+                <Insets top = "0" right = "15" bottom = "15" left = "15"/>
+            </padding>
+            <!-- the resource details form -->
+            <Label text = "Resource details" style = "-fx-font-weight: bold;"/>
+            <TextField fx:id = "titleField" promptText = "Title"/>
+            <TextField fx:id = "linkField" promptText = "Link, e.g. https://www.w3schools.com/sql/"/>
+            <Label text = "Skill this resource helps with"/>
+            <ComboBox fx:id = "skillBox" editable = "true" promptText = "Skill" prefWidth = "270"/>
+            <HBox spacing = "5">
+                <Button text = "Add new" onAction = "#addResource"/>
+                <Button text = "Update selected" onAction = "#updateResource"/>
+            </HBox>
+            <HBox spacing = "5">
+                <Button text = "Delete selected" onAction = "#deleteResource"/>
+                <Button text = "Clear" onAction = "#clearForm"/>
+            </HBox>
+        </VBox>
+    </right>
+</BorderPane>

@@ -1,0 +1,76 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+
+<!-- Tyler Constable 2506776 -->
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx = "http://javafx.com/fxml" fx:controller = "careersystem.GUI.ManageCareersController">
+    <top>
+        <HBox spacing = "20" alignment = "CENTER_LEFT">
+            <padding>
+                <Insets top = "15" right = "15" bottom = "15" left = "15"/>
+            </padding>
+            <!-- adding the button in the top left and messages next to it -->
+            <Button text = "Back" onAction = "#backToDashboard"/>
+            <Label fx:id = "messageLabel" style = "-fx-text-fill: red;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TableView fx:id = "careerTable">
+            <columns>
+                <!-- every career in the database -->
+                <TableColumn fx:id = "titleColumn" text = "Title" prefWidth = "250"/>
+                <TableColumn fx:id = "categoryColumn" text = "Category" prefWidth = "180"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <right>
+        <VBox fx:id = "formBox" spacing = "8" prefWidth = "360">
+            <padding>
+                <Insets top = "0" right = "15" bottom = "15" left = "15"/>
+            </padding>
+            <!-- the career details form -->
+            <Label text = "Career details" style = "-fx-font-weight: bold;"/>
+            <TextField fx:id = "titleField" promptText = "Title"/>
+            <TextField fx:id = "categoryField" promptText = "Category, e.g. Technology"/>
+            <TextArea fx:id = "descriptionArea" promptText = "Description" wrapText = "true" prefRowCount = "3"/>
+            <HBox spacing = "5">
+                <Button text = "Add new" onAction = "#addCareer"/>
+                <Button text = "Update selected" onAction = "#updateCareer"/>
+            </HBox>
+            <HBox spacing = "5">
+                <Button text = "Delete selected" onAction = "#deleteCareer"/>
+                <Button text = "Clear" onAction = "#clearForm"/>
+            </HBox>
+
+            <Separator/>
+
+            <!-- the skills the selected career needs and the level for each -->
+            <Label text = "Skills needed (level 1 to 5)" style = "-fx-font-weight: bold;"/>
+            <ListView fx:id = "requirementList" prefHeight = "140"/>
+            <HBox spacing = "5">
+                <ComboBox fx:id = "skillBox" editable = "true" promptText = "Skill" prefWidth = "200"/>
+                <Spinner fx:id = "levelSpinner" min = "1" max = "5" initialValue = "3" prefWidth = "70"/>
+            </HBox>
+            <HBox spacing = "5">
+                <Button text = "Set skill level" onAction = "#setRequirement"/>
+                <Button text = "Remove selected skill" onAction = "#removeRequirement"/>
+            </HBox>
+        </VBox>
+    </right>
+</BorderPane>

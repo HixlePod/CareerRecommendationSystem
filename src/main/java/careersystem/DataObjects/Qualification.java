@@ -29,4 +29,10 @@ public class Qualification {
     public void setInstitution(String institution) { this.institution = institution; }
     public String getLevel() { return level; }
     public void setLevel(String level) { this.level = level; }
+
+    // overrides the normal string so lists on screen show something readable
+    @Override
+    public String toString() {
+        return title + " - " + institution + " (" + level + ")";
+    }
 }

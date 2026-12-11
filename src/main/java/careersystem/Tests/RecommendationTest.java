@@ -8,8 +8,8 @@ import careersystem.DataObjects.*;
 import careersystem.Exceptions.AuthenticationException;
 import careersystem.Exceptions.ValidationException;
 import careersystem.Managers.RecommendationManager;
-import careersystem.Managers.ShortlistManager;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,7 +19,7 @@ public class RecommendationTest {
         Student student = new Student(1, "Test Student", "student@example.com", "password1");
         CareerAdviser adviser = new CareerAdviser(2, "Test Adviser", "adviser@example.com", "password2");
         RecommendationManager recommendations = new RecommendationManager();
-        ShortlistManager shortlists = new ShortlistManager();
+        // Shortlist saved in the database so it is tested through the app instead
 
         Skill java = new Skill(1, "Java");
         Skill sql = new Skill(2, "SQL");
@@ -61,23 +61,24 @@ public class RecommendationTest {
             System.out.println("Adviser can see "
                     + recommendations.viewStudentRecommendations(adviser, student).size());
 
-            shortlists.addCareer(student, developer);
-            System.out.println("Shortlist has " + shortlists.getShortlist(student).size());
-            shortlists.removeCareer(student, developer);
-            System.out.println("Shortlist has " + shortlists.getShortlist(student).size());
-
-            shortlists.addCareer(student, designer);
-            shortlists.addCareer(student, designer);
+            // Student with no skills should be rejected
+            Student empty = new Student(3, "Empty Student", "empty@example.com", "password3");
+            recommendations.generate(empty, careers, resources);
         } catch (ValidationException e) {
             System.out.println("Rejected: " + e.getMessage());
         } catch (AuthenticationException e) {
             System.out.println("Not allowed: " + e.getMessage());
+        } catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
         }
 
+        // Students shouldn't be able to view recommendations like an adviser
         try {
             recommendations.viewStudentRecommendations(student, student);
         } catch (AuthenticationException e) {
             System.out.println("Not allowed: " + e.getMessage());
+        } catch (ValidationException | SQLException e) {
+            System.out.println("Error: " + e.getMessage());
         }
     }
 }
